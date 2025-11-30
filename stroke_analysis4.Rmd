@@ -1,0 +1,131 @@
+---
+title: "stroke_data_analysis"
+author: "Mandela Nelson O.Atinga"
+date: "2025-11-30"
+output:
+  html_document: default
+  pdf_document: default
+---
+```{r}
+library(readxl)
+stroke_data <- read_excel("stroke_data.xlsx")
+
+```
+
+```{r}
+list.files()
+```
+
+
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r echo=TRUE}
+str(stroke_data)
+```
+
+
+```{r echo=TRUE}
+colnames(stroke_data)
+```
+
+
+```{r echo=TRUE}
+head(stroke_data,n=15)
+```
+
+
+```{r echo=TRUE}
+multiply_age_glucose = function(age, avg_glucose_level) { age * avg_glucose_level }
+```
+
+
+```{r echo=TRUE}
+library(tidyverse)
+stroke_new <- stroke_data %>% select(-id)
+```
+
+
+```{r echo=TRUE}
+na.omit(stroke_data)
+```
+
+
+```{r echo=TRUE}
+duplicated(stroke_data)
+```
+
+
+```{r echo=TRUE}
+library(tidyverse)
+stroke_data %>% arrange(desc(age), desc(avg_glucose_level))
+```
+
+
+```{r echo=TRUE}
+renamed_columns <- stroke_data %>%
+  rename(average_glucose = avg_glucose_level,
+         residence = Residence_type,
+         heart_condition = heart_disease)
+```
+
+
+```{r echo=TRUE}
+new_data <- stroke_data %>%mutate(new_age = age * 2)
+```
+
+
+```{r echo=TRUE}
+set.seed(123)
+stroke_data%>%sample_frac(0.7,replace = FALSE)
+```
+
+
+```{r echo=TRUE}
+summary(stroke_data)
+```
+
+
+```{r echo=TRUE}
+mean_age <- mean(stroke_data$age, na.rm = TRUE)
+median_age <- median(stroke_data$age, na.rm = TRUE)
+mode_age <- mode(stroke_data$age)
+range_age <- diff(range(stroke_data$age, na.rm = TRUE))
+```
+
+
+```{r echo=TRUE}
+library(ggplot2)
+
+ggplot(stroke_data, aes(x = age, y = avg_glucose_level)) +
+  geom_point() +
+  labs(
+    title = "Scatter Plot of Age vs Glucose Level",
+    x = "Age",
+    y = "Average Glucose Level"
+  )
+
+```
+
+
+```{r echo=TRUE}
+ggplot(stroke_data, aes(x = work_type, y = avg_glucose_level)) +
+  stat_summary(fun = mean, geom = "bar", fill = "steelblue") +
+  labs(title = "Average Glucose Level by Work Type",
+       x = "Work Type",y = "Average Glucose Level")
+```
+
+
+```{r echo=TRUE}
+correlation <- cor(stroke_data$age, stroke_data$avg_glucose_level, 
+                   method = "pearson", use = "complete.obs")
+print(paste("Pearson correlation between age and avg_glucose_level:", 
+            round(correlation, 3)))
+```
+
+
+
+
